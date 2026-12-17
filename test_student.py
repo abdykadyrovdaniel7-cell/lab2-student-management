@@ -64,3 +64,28 @@ def test_get_student_names():
         Student("Айжан", [85]),
     ]
     assert get_student_names(students) == ["Асан", "Айжан"]
+
+
+
+def test_find_missing_student():
+    students = [Student("Асан", [90])]
+
+    assert find_student(students, "Бакыт") is None
+
+
+def test_remove_student_case_insensitive():
+    students = [Student("Асан", [90])]
+
+    assert remove_student(students, "асан")
+    assert len(students) == 0
+
+
+def test_remove_student_keeps_other_students():
+    students = [
+        Student("Асан", [90]),
+        Student("Айжан", [85])
+    ]
+
+    assert remove_student(students, "Асан")
+    assert len(students) == 1
+    assert students[0].name == "Айжан"
